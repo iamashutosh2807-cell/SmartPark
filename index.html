@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>SmartPark AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div class="loader-overlay" id="loaderOverlay">
+  <div class="loader-content">
+    <div class="loader-icon">
+      <i class="fas fa-parking"></i>
+    </div>
+    <div class="loader-title">SmartPark <span>AI</span></div>
+    <div class="loader-bar">
+      <div class="loader-fill" id="loaderFill"></div>
+    </div>
+    <div class="loader-text" id="loaderText">Initializing AI Engine...</div>
+  </div>
+</div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <i class="fas fa-parking"></i>
+      <span>SmartPark <span class="ai-badge">AI</span></span>
+    </div>
+    <div class="nav-right">
+      <div class="search-bar">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search location..."/>
+      </div>
+      <button class="nav-btn"><i class="fas fa-bell"></i></button>
+      <button class="nav-btn"><i class="fas fa-user-circle"></i></button>
+    </div>
+  </nav>
+
+  <!-- MAIN CONTENT -->
+  <div class="main-container">
+
+    <!-- LEFT PANEL: Parking Cards -->
+    <div class="left-panel">
+      <div class="panel-header">
+        <h2>Nearby Parking</h2>
+        <span class="spot-count" id="spotCount">6 spots found</span>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="filters">
+        <button class="filter-btn active" onclick="filterSpots('all')">All</button>
+        <button class="filter-btn" onclick="filterSpots('available')">Available</button>
+        <button class="filter-btn" onclick="filterSpots('cheap')">Cheapest</button>
+        <button class="filter-btn" onclick="filterSpots('nearest')">Nearest</button>
+      </div>
+
+      <!-- Cards Container -->
+      <div class="cards-container" id="cardsContainer"></div>
+    </div>
+
+    <!-- RIGHT PANEL: Map -->
+    <div class="right-panel">
+      <div id="map"></div>
+
+      <!-- AI Prediction Box -->
+      <div class="ai-box">
+        <div class="ai-box-header">
+          <i class="fas fa-brain"></i>
+          <span>AI Prediction</span>
+          <span class="live-badge">LIVE</span>
+        </div>
+        <p id="aiPredictionText">Analyzing parking patterns...</p>
+        <div class="prediction-bars" id="predictionBars"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RESERVATION MODAL -->
+  <div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">
+        <i class="fas fa-times"></i>
+      </button>
+      <h2 id="modalTitle">Reserve Parking</h2>
+
+      <div class="modal-steps">
+
+        <!-- STEP 1: Spot Details -->
+        <div class="modal-step active" id="step1">
+          <div class="spot-summary" id="spotSummary"></div>
+          <div class="form-group">
+            <label>Your Name</label>
+            <input type="text" id="userName" placeholder="Enter your name"/>
+          </div>
+          <div class="form-group">
+            <label>Car Number</label>
+            <input type="text" id="carNumber" placeholder="e.g. KA 01 AB 1234"/>
+          </div>
+          <div class="form-group">
+            <label>Duration (hours)</label>
+            <div class="hour-selector">
+              <button onclick="changeHours(-1)">−</button>
+              <span id="hoursDisplay">1</span>
+              <button onclick="changeHours(1)">+</button>
+            </div>
+          </div>
+          <div class="price-calc" id="priceCalc"></div>
+          <button class="btn-primary" onclick="goToPayment()">
+            Proceed to Payment →
+          </button>
+        </div>
+
+        <!-- STEP 2: Payment -->
+        <div class="modal-step" id="step2">
+          <div class="payment-options">
+            <h3>Choose Payment Method</h3>
+            <div class="pay-option active" onclick="selectPay(this)">
+              <i class="fas fa-mobile-alt"></i> UPI / GPay
+            </div>
+            <div class="pay-option" onclick="selectPay(this)">
+              <i class="fas fa-credit-card"></i> Credit / Debit Card
+            </div>
+            <div class="pay-option" onclick="selectPay(this)">
+              <i class="fas fa-wallet"></i> Wallet
+            </div>
+          </div>
+          <div class="total-display" id="totalDisplay"></div>
+          <button class="btn-primary" onclick="confirmPayment()">
+            <i class="fas fa-lock"></i> Pay & Confirm
+          </button>
+          <button class="btn-secondary" onclick="goBack()">← Back</button>
+        </div>
+
+        <!-- STEP 3: Confirmation -->
+        <div class="modal-step" id="step3">
+          <div class="confirmation">
+            <div class="success-icon">
+              <i class="fas fa-check-circle"></i>
+            </div>
+            <h3>Booking Confirmed!</h3>
+            <div class="booking-id" id="bookingId"></div>
+            <div class="qr-code" id="qrCode"></div>
+            <div class="booking-details" id="bookingDetails"></div>
+            <button class="btn-primary" onclick="getDirections()">
+              <i class="fas fa-directions"></i> Get Directions
+            </button>
+            <button class="btn-secondary" onclick="closeModal()">Done</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- SCRIPTS -->
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

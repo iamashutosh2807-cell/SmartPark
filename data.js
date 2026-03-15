@@ -1,0 +1,80 @@
+const parkingData = [
+  {
+    id: 1,
+    name: "Phoenix Mall Parking",
+    lat: 12.9716,
+    lng: 77.5946,
+    totalSpots: 120,
+    availableSpots: 45,
+    pricePerHour: 40,
+    distance: "0.3 km",
+    features: ["CCTV", "Covered", "EV Charging"],
+    rating: 4.5,
+    address: "Phoenix Mall, MG Road, Bangalore"
+  },
+  {
+    id: 2,
+    name: "City Center Parking",
+    lat: 12.9750,
+    lng: 77.5980,
+    totalSpots: 80,
+    availableSpots: 12,
+    pricePerHour: 30,
+    distance: "0.7 km",
+    features: ["CCTV", "Open Air"],
+    rating: 3.8,
+    address: "City Center, Brigade Road, Bangalore"
+  },
+  {
+    id: 3,
+    name: "Metro Station Parking",
+    lat: 12.9690,
+    lng: 77.5910,
+    totalSpots: 200,
+    availableSpots: 98,
+    pricePerHour: 20,
+    distance: "1.1 km",
+    features: ["24/7", "Covered", "Security Guard"],
+    rating: 4.2,
+    address: "MG Road Metro Station, Bangalore"
+  },
+  {
+    id: 4,
+    name: "Central Business Parking",
+    lat: 12.9800,
+    lng: 77.5900,
+    totalSpots: 60,
+    availableSpots: 3,
+    pricePerHour: 50,
+    distance: "1.4 km",
+    features: ["CCTV", "Valet", "Covered"],
+    rating: 4.7,
+    address: "CBD, Cunningham Road, Bangalore"
+  },
+  {
+    id: 5,
+    name: "Park Street Parking",
+    lat: 12.9660,
+    lng: 77.5960,
+    totalSpots: 90,
+    availableSpots: 67,
+    pricePerHour: 25,
+    distance: "1.8 km",
+    features: ["Open Air", "24/7"],
+    rating: 3.5,
+    address: "Park Street, Richmond Road, Bangalore"
+  },
+  {
+    id: 6,
+    name: "Tech Park Parking",
+    lat: 12.9730,
+    lng: 77.6010,
+    totalSpots: 150,
+    availableSpots: 0,
+    pricePerHour: 35,
+    distance: "2.1 km",
+    features: ["CCTV", "EV Charging", "Covered", "24/7"],
+    rating: 4.0,
+    address: "UB City, Vittal Mallya Road, Bangalore"
+  }
+];
